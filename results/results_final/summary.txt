@@ -1,0 +1,114 @@
+모든 실험: epochs 200, early stopping patience 20 (valid acc 기준), seed 42 하나, 병렬 실행
+설정 A = 64px, 기본 증강, 스케줄러 없음 / 설정 B = 128px, 강한 증강, cosine 스케줄러
+(CNN 은 128px 에서 모델이 약 98MB 라 50MB 제약 때문에 A 만 실행)
+
+[6:2:2]  train 718 / valid 241 / test 242
+모델            설정  중단epoch(best)  best valid  test acc   용량
+CNN             A     102 (82)        0.784       0.822      25MB
+ResNet          A      43 (23)        0.826       0.822      11MB
+MobileNet       A     100 (80)        0.780       0.731      8.8MB
+ResNet          B      75 (55)        0.859       0.901      11MB
+MobileNet       B     104 (84)        0.851       0.864      8.8MB
+(ablation) ResNet, 64px+기본증강+cosine만   56 (36)   0.822   0.876
+
+[8:1:1]  train 959 / valid 120 / test 122
+모델            설정  중단epoch(best)  best valid  test acc   용량
+CNN             A      71 (51)        0.875       0.787      25MB
+ResNet          A      38 (18)        0.925       0.811      11MB
+MobileNet       A     106 (86)        0.925       0.803      8.8MB
+ResNet          B      52 (32)        0.917       0.877      11MB
+MobileNet       B      90 (70)        0.958       0.828      8.8MB
+
+[참고] 위 기준(200 epoch + ES 20)과 다르게 돌렸던 이전 실험 / 같은 설정을 먼저 돌렸던 결과  (6:2:2)
+모델            설정  epoch 설정                  best valid  test acc   저장 위치
+ResNet          B     100 epoch, ES 없음 (현재 메인 model.pt)
+                                                  0.913 (67ep)  0.946    ../results_resnet128/
+                      -> 같은 설정을 200 epoch + ES 20 으로 다시 돌리면 test 0.901 (위 표 ResNet B)
+ResNet          A     200 epoch, ES 20 (86에서 중단)
+                                                  0.863       0.893      ../results_resnet64/
+                      -> 같은 설정을 다시 돌렸더니 test 0.822 (위 표 ResNet A)
+CNN             A     200 epoch, ES 20 (138에서 중단)
+                                                  0.788       0.777      ../results_622/
+                      -> 같은 설정을 다시 돌렸더니 test 0.822 (위 표 CNN A)
+CNN             A     8:1:1, 200 epoch, ES 20     0.875       0.770      ../results_811/
+
+0.946 의 클래스별 recall: B01 0.958, B02 0.917, B03 0.959, B04 1.000, B05 0.896
+(0.946 은 early stopping 없이 100 epoch 를 끝까지 돌린 결과이므로 위 표와 직접 비교하지 않는다.
+ 같은 설정을 반복 실행하면 test 가 최대 약 7%p 달라졌다 (ResNet A: 0.893 vs 0.822) -> seed 하나의 값은 오차가 크다.)
+
+==============================================================================
+[추가 실험] 6:2:2, ResNet 128px + 강한 증강, seed 0/1/2 (split 은 동일, 결과: ../results_improve/)
+ R1 cosine(T_max=200) + ES 20 / R2 cosine(T_max=100), ES 없음 / R3 ReduceLROnPlateau + ES 20
+ R4 plateau + label smoothing + AdamW + ES 20
+설정   test acc (s0 / s1 / s2)        평균    valid loss 급등 횟수(10ep 이후)
+R1     0.938 / 0.917 / 0.901          0.919   8 / 10 / 5
+R2     0.942 / 0.934 / 0.955          0.944   4 / 3 / 5
+R3     0.926 / 0.917 / 0.942          0.928   3 / 5 / 1
+R4     0.926 / 0.926 / 0.950          0.934   2 / 0 / 0
+
+flip TTA (좌우반전 평균) / 3 seed 앙상블 (test 242장)
+설정   TTA 단일 (s0/s1/s2)       앙상블   앙상블+TTA
+R1     0.942 / 0.926 / 0.901     0.959    0.955
+R2     0.938 / 0.942 / 0.950     0.950    0.959
+R3     0.917 / 0.917 / 0.942     0.942    0.946
+R4     0.934 / 0.917 / 0.955     0.950    0.955
+12개 전체 앙상블 0.955, +TTA 0.959
+
+해석 (test 242장이라 ±2~3%p 오차, 확정이 아닌 경향)
+- 이전 0.901(seed 42)은 낮게 나온 쪽: 같은 R1 설정이 seed 따라 0.901~0.938.
+- ES 없이 100ep cosine 을 끝까지 돌린 R2 가 평균 최고(0.944). ES 가 cosine 이 끝나기 전에 끊는 것이 원인일 수 있으나 차이(2.5%p)는 오차 범위.
+- plateau/label smoothing/AdamW(R4)는 valid loss 급등을 크게 줄였지만 test 평균은 R2 와 비슷.
+- TTA 는 효과 없음~미미, 앙상블은 +1~2%p (제출 시 모델 여러 개 용량/추론시간 합산 주의).
+
+==============================================================================
+[8:1:1 전체 grid]  train 959 / valid 120 / test 122 (±4%p 오차), 200 epoch + ES 20, seed 42, 병렬 실행
+모델       입력  증강    스케줄러   중단ep  best valid  test acc  용량(MB)
+cnn        64    기본    없음           71      0.875      0.787    24.5
+cnn        64    기본    cosine       68      0.892      0.795    24.5
+cnn        64    강한    없음           82      0.833      0.787    24.5
+cnn        64    강한    cosine       66      0.825      0.770    24.5
+resnet     64    기본    없음           38      0.925      0.811    10.7
+resnet     64    기본    cosine      130      0.967      0.951    10.7
+resnet     64    강한    없음           60      0.925      0.852    10.7
+resnet     64    강한    cosine       40      0.883      0.836    10.7
+resnet     128   기본    없음           63      0.950      0.902    10.7
+resnet     128   기본    cosine       62      0.950      0.902    10.7
+resnet     128   강한    없음           95      0.983      0.910    10.7
+resnet     128   강한    cosine       52      0.917      0.877    10.7
+resnet     255   기본    없음           77      0.950      0.893    10.7
+resnet     255   기본    cosine      109      0.983      0.959    10.7
+resnet     255   강한    없음           61      0.933      0.877    10.7
+resnet     255   강한    cosine       80      0.967      0.852    10.7
+mobilenet  64    기본    없음          106      0.925      0.803     8.7
+mobilenet  64    기본    cosine       80      0.867      0.795     8.7
+mobilenet  64    강한    없음           69      0.825      0.738     8.7
+mobilenet  64    강한    cosine       56      0.825      0.680     8.7
+mobilenet  128   기본    없음           80      0.917      0.844     8.7
+mobilenet  128   기본    cosine       65      0.892      0.811     8.7
+mobilenet  128   강한    없음           78      0.900      0.828     8.7
+mobilenet  128   강한    cosine       90      0.958      0.828     8.7
+mobilenet  255   기본    없음           79      0.925      0.844     8.7
+mobilenet  255   기본    cosine       59      0.950      0.844     8.7
+mobilenet  255   강한    없음           58      0.917      0.885     8.7
+mobilenet  255   강한    cosine       96      0.958      0.885     8.7
+(CNN 은 128/255px 에서 50MB 초과라 64px 만. 결과 폴더: 811_<모델>_<입력>_<증강>_<스케줄러>/)
+
+==============================================================================
+[제출 제약 확인] 용량(소스+model.pt, 압축 전) 50MB 이하 / 추론 1장당 1초 이하
+ 소스 4개(model.py, preprocessing.py, load.py, run.py) 합계 약 18.6KB (model.pt 에 비하면 무시 가능)
+ 추론 시간 = CPU 2 thread, 이미지 1장, 이미지 읽기+resize(약 1.5~2ms) + 모델 forward(평균 20회). 
+ ※ 다른 학습이 CPU 를 쓰는 중에 측정해서 실제보다 느리게 나왔을 수 있음(여유가 큰 쪽으로 보수적)
+
+모델                    입력   model.pt   소스 포함 합계   1장당 추론     50MB     1s
+CNN                     64     24.5MB     24.5MB          약 12ms       통과     통과
+CNN                     128    약 98MB    -               (학습 안 함)  초과     -
+CNN                     256    약 379MB   -               (학습 안 함)  초과     -
+ResNet-small (18 계열)  64     10.7MB     10.7MB          약 21ms       통과     통과
+ResNet-small            128    10.7MB     10.7MB          약 42ms       통과     통과
+ResNet-small            256    10.7MB     10.7MB          약 94ms(추정) 통과     통과
+MobileNetV2             64     8.7MB      8.7MB           약 9ms        통과     통과
+MobileNetV2             128    8.7MB      8.7MB           약 24ms       통과     통과
+MobileNetV2             256    8.7MB      8.7MB           약 47ms(추정) 통과     통과
+ResNet50 (폭 64, results_resnet50) 128  90.0MB  90.0MB    약 61ms       초과     통과
+ -> ResNet-small/MobileNet 은 GAP 구조라 입력 크기가 커져도 용량이 같다. 256px 추론 시간은 forward 만 측정한 값 + 이미지 읽기 약 2ms.
+ -> ResNet50(폭 64)은 시간은 문제없지만 용량이 50MB 를 넘어 그대로는 제출 불가. 폭을 줄이면(폭 32 약 22.5MB) 가능.

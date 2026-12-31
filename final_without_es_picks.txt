@@ -1,0 +1,5 @@
+811_resnet_128_basic_cosine train_acc=1.0000 train_f1=1.0000 valid_acc=0.9917
+622_resnet_256_strong_cosine train_acc=1.0000 train_f1=1.0000 valid_acc=0.9502
+811_mobilenet_128_strong_cosine train_acc=1.0000 train_f1=1.0000 valid_acc=0.9500
+622_mobilenet_256_basic_cosine train_acc=1.0000 train_f1=1.0000 valid_acc=0.9046
+622_mobilenet_256_strong_cosine train_acc=1.0000 train_f1=1.0000 valid_acc=0.8963

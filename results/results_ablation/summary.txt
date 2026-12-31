@@ -1,0 +1,11 @@
+ResNet(base 32) 비교 실험, seed 42 하나, 6:2:2 분할 (test 242장, 오차 약 ±2%p)
+설정                                  best valid   test acc
+base (64px, 기본 증강, 스케줄러 없음)    0.876        0.901
+aug_strong (증강 강화)                  0.871        0.893
+img128 (128px)                         0.863        0.921
+sched (cosine, 100ep, ES 없음)          0.900        0.893
+all_combined (128px+증강강화+cosine)    0.925        0.963
+
+[주의] 위 표의 sched, all_combined 는 100 epoch + early stopping 없음으로 돌린 결과다.
+       200 epoch + early stopping 20 기준으로 다시 돌린 결과는 results_final/ 에 있다
+       (all_combined = results_final/622_resnet_128, sched = results_final/622_ablation_sched64).

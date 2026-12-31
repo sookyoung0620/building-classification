@@ -1,0 +1,8 @@
+# 이미지 데이터는 포함하지 않음
+data/
+*.jpg
+# 실험 체크포인트 (최종 제출 모델 submission/model.pt만 포함)
+*.pt
+!/submission/model.pt
+__pycache__/
+*.pyc

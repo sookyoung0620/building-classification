@@ -1,0 +1,140 @@
+class  train valid  test  total
+B01      190    24    24    238
+B02      192    24    24    240
+B03      194    24    25    243
+B04      193    24    25    242
+B05      190    24    24    238
+total    959   120   122   1201
+811_cnn_64_basic_cosine | {'num_classes': 5, 'in_channels': 3, 'img_size': 64, 'batch_size': 36, 'epochs': 200, 'lr': 0.001, 'seed': 42, 'model': 'cnn', 'base': 32, 'dropout': 0.5, 'aug': 'basic', 'sched': 'cosine', 'label_smoothing': 0.1, 'split': '8:9'}
+device=cuda, params=6,429,575 (24.5MB)
+[ 1/200] train loss 1.5995 acc 0.243 | valid loss 1.6029 acc 0.233 f1 0.120
+[ 2/200] train loss 1.5557 acc 0.306 | valid loss 1.4493 acc 0.392 f1 0.329
+[ 3/200] train loss 1.4892 acc 0.349 | valid loss 1.3563 acc 0.475 f1 0.420
+[ 4/200] train loss 1.5026 acc 0.351 | valid loss 1.2946 acc 0.475 f1 0.428
+[ 5/200] train loss 1.4171 acc 0.421 | valid loss 1.3056 acc 0.400 f1 0.357
+[ 6/200] train loss 1.3994 acc 0.430 | valid loss 1.0973 acc 0.575 f1 0.570
+[ 7/200] train loss 1.3418 acc 0.492 | valid loss 1.1661 acc 0.492 f1 0.487
+[ 8/200] train loss 1.3514 acc 0.473 | valid loss 1.2331 acc 0.483 f1 0.455
+[ 9/200] train loss 1.3346 acc 0.510 | valid loss 1.0516 acc 0.542 f1 0.517
+[10/200] train loss 1.3021 acc 0.531 | valid loss 1.0314 acc 0.575 f1 0.567
+[11/200] train loss 1.2895 acc 0.537 | valid loss 1.0011 acc 0.600 f1 0.591
+[12/200] train loss 1.2833 acc 0.526 | valid loss 0.9859 acc 0.617 f1 0.617
+[13/200] train loss 1.2463 acc 0.570 | valid loss 0.9710 acc 0.600 f1 0.592
+[14/200] train loss 1.1959 acc 0.585 | valid loss 0.9323 acc 0.675 f1 0.677
+[15/200] train loss 1.1811 acc 0.590 | valid loss 0.9055 acc 0.658 f1 0.654
+[16/200] train loss 1.1712 acc 0.613 | valid loss 0.8519 acc 0.700 f1 0.699
+[17/200] train loss 1.1555 acc 0.630 | valid loss 0.8382 acc 0.658 f1 0.649
+[18/200] train loss 1.1154 acc 0.643 | valid loss 0.7736 acc 0.725 f1 0.725
+[19/200] train loss 1.1445 acc 0.634 | valid loss 0.8458 acc 0.725 f1 0.723
+[20/200] train loss 1.1056 acc 0.647 | valid loss 0.8163 acc 0.725 f1 0.724
+[21/200] train loss 1.0816 acc 0.659 | valid loss 0.8384 acc 0.700 f1 0.697
+[22/200] train loss 1.0396 acc 0.681 | valid loss 0.6877 acc 0.750 f1 0.750
+[23/200] train loss 1.0802 acc 0.665 | valid loss 0.7829 acc 0.717 f1 0.721
+[24/200] train loss 1.0175 acc 0.700 | valid loss 0.6765 acc 0.742 f1 0.740
+[25/200] train loss 0.9950 acc 0.710 | valid loss 0.7388 acc 0.750 f1 0.751
+[26/200] train loss 0.9898 acc 0.698 | valid loss 0.6871 acc 0.758 f1 0.755
+[27/200] train loss 0.9799 acc 0.718 | valid loss 0.7137 acc 0.792 f1 0.792
+[28/200] train loss 0.9725 acc 0.730 | valid loss 0.6403 acc 0.792 f1 0.790
+[29/200] train loss 0.9675 acc 0.735 | valid loss 0.6856 acc 0.783 f1 0.782
+[30/200] train loss 0.9656 acc 0.718 | valid loss 0.5922 acc 0.792 f1 0.791
+[31/200] train loss 0.9544 acc 0.742 | valid loss 0.6559 acc 0.808 f1 0.804
+[32/200] train loss 0.9743 acc 0.713 | valid loss 0.6534 acc 0.783 f1 0.783
+[33/200] train loss 0.9548 acc 0.739 | valid loss 0.7002 acc 0.767 f1 0.763
+[34/200] train loss 0.9401 acc 0.735 | valid loss 0.6136 acc 0.800 f1 0.802
+[35/200] train loss 0.9141 acc 0.777 | valid loss 0.6688 acc 0.775 f1 0.780
+[36/200] train loss 0.9172 acc 0.760 | valid loss 0.5952 acc 0.783 f1 0.784
+[37/200] train loss 0.9014 acc 0.763 | valid loss 0.5858 acc 0.792 f1 0.792
+[38/200] train loss 0.9008 acc 0.753 | valid loss 0.6250 acc 0.792 f1 0.794
+[39/200] train loss 0.8683 acc 0.785 | valid loss 0.5689 acc 0.800 f1 0.802
+[40/200] train loss 0.8704 acc 0.795 | valid loss 0.5981 acc 0.775 f1 0.777
+[41/200] train loss 0.8708 acc 0.788 | valid loss 0.6121 acc 0.775 f1 0.778
+[42/200] train loss 0.8660 acc 0.785 | valid loss 0.5542 acc 0.783 f1 0.783
+[43/200] train loss 0.8478 acc 0.802 | valid loss 0.5720 acc 0.800 f1 0.801
+[44/200] train loss 0.8539 acc 0.800 | valid loss 0.5583 acc 0.800 f1 0.801
+[45/200] train loss 0.8577 acc 0.782 | valid loss 0.5652 acc 0.817 f1 0.815
+[46/200] train loss 0.8622 acc 0.773 | valid loss 0.5442 acc 0.817 f1 0.817
+[47/200] train loss 0.8136 acc 0.822 | valid loss 0.5577 acc 0.825 f1 0.825
+[48/200] train loss 0.8211 acc 0.830 | valid loss 0.5829 acc 0.825 f1 0.822
+[49/200] train loss 0.8180 acc 0.804 | valid loss 0.5417 acc 0.808 f1 0.808
+[50/200] train loss 0.8206 acc 0.805 | valid loss 0.5712 acc 0.817 f1 0.815
+[51/200] train loss 0.7934 acc 0.832 | valid loss 0.4923 acc 0.825 f1 0.825
+[52/200] train loss 0.8268 acc 0.804 | valid loss 0.5611 acc 0.825 f1 0.824
+[53/200] train loss 0.7991 acc 0.836 | valid loss 0.5380 acc 0.825 f1 0.824
+[54/200] train loss 0.7912 acc 0.836 | valid loss 0.5513 acc 0.817 f1 0.817
+[55/200] train loss 0.8124 acc 0.820 | valid loss 0.5451 acc 0.783 f1 0.782
+[56/200] train loss 0.7858 acc 0.840 | valid loss 0.5447 acc 0.817 f1 0.817
+[57/200] train loss 0.7850 acc 0.832 | valid loss 0.5336 acc 0.825 f1 0.825
+[58/200] train loss 0.7686 acc 0.847 | valid loss 0.5494 acc 0.800 f1 0.799
+[59/200] train loss 0.7874 acc 0.826 | valid loss 0.5526 acc 0.808 f1 0.810
+[60/200] train loss 0.7832 acc 0.832 | valid loss 0.5611 acc 0.808 f1 0.811
+[61/200] train loss 0.7550 acc 0.850 | valid loss 0.5257 acc 0.842 f1 0.841
+[62/200] train loss 0.7419 acc 0.860 | valid loss 0.5371 acc 0.800 f1 0.800
+[63/200] train loss 0.7583 acc 0.848 | valid loss 0.5470 acc 0.808 f1 0.808
+[64/200] train loss 0.7402 acc 0.856 | valid loss 0.5344 acc 0.850 f1 0.849
+[65/200] train loss 0.7611 acc 0.851 | valid loss 0.5184 acc 0.833 f1 0.834
+[66/200] train loss 0.7325 acc 0.876 | valid loss 0.5348 acc 0.800 f1 0.798
+[67/200] train loss 0.7309 acc 0.871 | valid loss 0.4915 acc 0.858 f1 0.859
+[68/200] train loss 0.7309 acc 0.864 | valid loss 0.4772 acc 0.833 f1 0.835
+[69/200] train loss 0.7554 acc 0.855 | valid loss 0.5343 acc 0.833 f1 0.834
+[70/200] train loss 0.7457 acc 0.863 | valid loss 0.4807 acc 0.858 f1 0.858
+[71/200] train loss 0.7334 acc 0.851 | valid loss 0.4844 acc 0.858 f1 0.859
+[72/200] train loss 0.7180 acc 0.878 | valid loss 0.4766 acc 0.833 f1 0.833
+[73/200] train loss 0.7097 acc 0.884 | valid loss 0.4698 acc 0.825 f1 0.824
+[74/200] train loss 0.7446 acc 0.855 | valid loss 0.4672 acc 0.833 f1 0.833
+[75/200] train loss 0.6975 acc 0.883 | valid loss 0.5179 acc 0.850 f1 0.851
+[76/200] train loss 0.7075 acc 0.870 | valid loss 0.5033 acc 0.833 f1 0.833
+[77/200] train loss 0.7188 acc 0.862 | valid loss 0.5037 acc 0.833 f1 0.833
+[78/200] train loss 0.7029 acc 0.892 | valid loss 0.5011 acc 0.808 f1 0.807
+[79/200] train loss 0.7118 acc 0.875 | valid loss 0.5262 acc 0.817 f1 0.815
+[80/200] train loss 0.6953 acc 0.895 | valid loss 0.4665 acc 0.833 f1 0.834
+[81/200] train loss 0.6798 acc 0.905 | valid loss 0.4802 acc 0.825 f1 0.827
+[82/200] train loss 0.6798 acc 0.893 | valid loss 0.4898 acc 0.842 f1 0.842
+[83/200] train loss 0.7042 acc 0.879 | valid loss 0.5117 acc 0.833 f1 0.833
+[84/200] train loss 0.6801 acc 0.901 | valid loss 0.5201 acc 0.858 f1 0.859
+[85/200] train loss 0.6957 acc 0.889 | valid loss 0.5032 acc 0.867 f1 0.868
+[86/200] train loss 0.6918 acc 0.898 | valid loss 0.4709 acc 0.817 f1 0.816
+[87/200] train loss 0.6729 acc 0.907 | valid loss 0.4865 acc 0.850 f1 0.851
+[88/200] train loss 0.6696 acc 0.908 | valid loss 0.4884 acc 0.842 f1 0.841
+[89/200] train loss 0.6744 acc 0.900 | valid loss 0.4777 acc 0.825 f1 0.826
+[90/200] train loss 0.7018 acc 0.884 | valid loss 0.4679 acc 0.867 f1 0.867
+[91/200] train loss 0.6804 acc 0.901 | valid loss 0.4859 acc 0.850 f1 0.850
+[92/200] train loss 0.6604 acc 0.918 | valid loss 0.5070 acc 0.850 f1 0.850
+[93/200] train loss 0.6493 acc 0.911 | valid loss 0.4695 acc 0.842 f1 0.842
+[94/200] train loss 0.6639 acc 0.905 | valid loss 0.4684 acc 0.842 f1 0.840
+[95/200] train loss 0.6806 acc 0.896 | valid loss 0.4690 acc 0.867 f1 0.868
+[96/200] train loss 0.6920 acc 0.899 | valid loss 0.4826 acc 0.858 f1 0.859
+[97/200] train loss 0.6456 acc 0.917 | valid loss 0.4869 acc 0.850 f1 0.851
+[98/200] train loss 0.6584 acc 0.909 | valid loss 0.4839 acc 0.850 f1 0.849
+[99/200] train loss 0.6594 acc 0.913 | valid loss 0.4923 acc 0.842 f1 0.842
+[100/200] train loss 0.6718 acc 0.903 | valid loss 0.4697 acc 0.858 f1 0.859
+[101/200] train loss 0.6586 acc 0.903 | valid loss 0.4841 acc 0.842 f1 0.843
+[102/200] train loss 0.6489 acc 0.917 | valid loss 0.4509 acc 0.842 f1 0.843
+[103/200] train loss 0.6358 acc 0.922 | valid loss 0.4756 acc 0.858 f1 0.860
+[104/200] train loss 0.6391 acc 0.918 | valid loss 0.4567 acc 0.875 f1 0.876
+[105/200] train loss 0.6619 acc 0.912 | valid loss 0.4565 acc 0.858 f1 0.858
+[106/200] train loss 0.6391 acc 0.920 | valid loss 0.4606 acc 0.867 f1 0.867
+[107/200] train loss 0.6407 acc 0.909 | valid loss 0.4586 acc 0.850 f1 0.851
+[108/200] train loss 0.6445 acc 0.917 | valid loss 0.4436 acc 0.858 f1 0.859
+[109/200] train loss 0.6394 acc 0.923 | valid loss 0.4648 acc 0.858 f1 0.859
+[110/200] train loss 0.6374 acc 0.928 | valid loss 0.4708 acc 0.833 f1 0.835
+[111/200] train loss 0.6462 acc 0.919 | valid loss 0.4593 acc 0.850 f1 0.850
+[112/200] train loss 0.6480 acc 0.903 | valid loss 0.4550 acc 0.867 f1 0.867
+[113/200] train loss 0.6373 acc 0.908 | valid loss 0.4651 acc 0.867 f1 0.868
+[114/200] train loss 0.6194 acc 0.923 | valid loss 0.4528 acc 0.858 f1 0.859
+[115/200] train loss 0.6235 acc 0.925 | valid loss 0.4512 acc 0.867 f1 0.868
+[116/200] train loss 0.6373 acc 0.922 | valid loss 0.4604 acc 0.858 f1 0.859
+[117/200] train loss 0.6358 acc 0.919 | valid loss 0.4527 acc 0.850 f1 0.851
+[118/200] train loss 0.6070 acc 0.930 | valid loss 0.4537 acc 0.867 f1 0.867
+[119/200] train loss 0.6029 acc 0.946 | valid loss 0.4420 acc 0.858 f1 0.859
+[120/200] train loss 0.6155 acc 0.937 | valid loss 0.4427 acc 0.875 f1 0.876
+[121/200] train loss 0.6172 acc 0.935 | valid loss 0.4540 acc 0.850 f1 0.850
+[122/200] train loss 0.6187 acc 0.940 | valid loss 0.4332 acc 0.858 f1 0.859
+[123/200] train loss 0.6204 acc 0.935 | valid loss 0.4520 acc 0.858 f1 0.860
+[124/200] train loss 0.6100 acc 0.930 | valid loss 0.4446 acc 0.867 f1 0.868
+early stopping: 20 epoch 동안 valid acc 개선 없음 (epoch 124 에서 중단)
+best epoch 104 | train acc 0.989 f1 0.989 | valid acc 0.875 f1 0.876 | test acc 0.844 f1 0.848
+  B01: recall 0.917  precision 0.957
+  B02: recall 0.875  precision 0.913
+  B03: recall 0.800  precision 0.741
+  B04: recall 0.760  precision 0.731
+  B05: recall 0.875  precision 0.913

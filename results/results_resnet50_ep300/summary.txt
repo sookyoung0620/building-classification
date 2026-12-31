@@ -1,0 +1,12 @@
+ResNet-50 (폭 64), 8:1:1, 128px, 기본 증강, cosine(T_max=300), batch 16, Adam lr 1e-3, label smoothing 0.1, 300 epoch 끝까지(ES 없음), seed 42
+폴더: r50_811_noes_basic_cosine_bs16_ep300/ (curves.png, confusion_matrix.png, metrics.json, model.pt)
+
+               200 epoch (results_resnet50)   300 epoch (이 실험)
+best epoch     179                            108
+train acc      1.000                          0.991
+valid acc      0.975                          0.975
+test acc       0.959                          0.902
+test macroF1   0.960                          0.901
+train/valid/test loss  0.074/0.167/0.199      0.116/0.201/0.345
+test 클래스별 recall (B01..B05)  0.96/0.92/0.96/1.00/0.96 -> 0.92/0.88/0.92/0.96/0.83
+model.pt 90.0MB (50MB 초과), 1장당 추론 약 45ms

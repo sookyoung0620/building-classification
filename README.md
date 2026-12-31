@@ -35,5 +35,5 @@
 pip install torch torchvision pillow numpy scikit-learn matplotlib
 cd submission && python run.py [이미지폴더]   # -> prediction.csv
 ```
-학습(`train.py`)에는 `data/shared/`(이미지 1,201장)가 필요하며 저장소에 포함하지 않았습니다.
+학습(`train.py`)에는 `data/shared/`(이미지 1,201장, 108MB)가 필요하며 비공개 저장소에 포함했습니다.
 `run_*.sh`는 개인 환경 경로(`/home/soo/...`, conda `mcl`)가 들어 있어 수정해서 써야 합니다.
